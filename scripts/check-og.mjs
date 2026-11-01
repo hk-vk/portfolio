@@ -6,8 +6,10 @@ import { createServer } from 'vite';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 
-const og = '/social/hero-silver-og-v1.jpg';
-const twitter = '/social/hero-silver-x-v2.jpg';
+const og = '/social/hero-halftone-og-v1.jpg';
+const twitter = '/social/hero-halftone-x-v1.jpg';
+const video = '/social/hero-halftone-og-v1.mp4';
+assert.ok(existsSync(`public${video}`) && readFileSync(`public${video}`).length < 2_000_000, 'OG video missing or too large');
 const meta = (html, key) => {
   const tags = [...html.matchAll(/<meta\b[^>]*>/g)].map(match => match[0]);
   const matches = tags.filter(tag => tag.includes(`property="${key}"`) || tag.includes(`name="${key}"`));
@@ -34,7 +36,7 @@ for (const path of [og, twitter]) assert.ok(readFileSync(`public${path}`).length
 const robots = readFileSync('public/robots.txt', 'utf8');
 assert.match(robots, /^User-agent: \*\nAllow: \/\n$/);
 const redirects = readFileSync('public/_redirects', 'utf8').split('\n').filter(line => line && !line.startsWith('#'));
-assert.equal(redirects.length, 11, 'Keep all retired static preview URLs working');
+assert.equal(redirects.length, 14, 'Keep all retired static preview URLs working');
 for (const line of redirects) {
   const [source, destination, status] = line.split(/\s+/);
   assert.match(source, /\.(jpg|png)$/);
@@ -48,6 +50,7 @@ assert.equal(meta(index, 'og:image'), `https://hari.works${og}`);
 assert.equal(meta(index, 'twitter:image'), `https://hari.works${twitter}`);
 assert.equal(meta(index, 'og:image:width'), '1200');
 assert.equal(meta(index, 'og:image:height'), '630');
+assert.equal(meta(index, 'og:video'), `https://hari.works${video}`);
 for (const tag of index.matchAll(/<meta\b[^>]*(?:property="og:|name="twitter:)[^>]*>/g)) {
   assert.ok(tag[0].includes('data-rh="true"'), 'React Helmet must replace static metadata');
 }
@@ -67,6 +70,7 @@ for (const ua of ['Twitterbot', 'facebookexternalhit', 'LinkedInBot', 'Slackbot'
     assert.equal(meta(html, 'og:image'), `https://hari.works${og}`);
     assert.equal(meta(html, 'twitter:image'), `https://hari.works${twitter}`);
     assert.equal(meta(html, 'og:image:height'), '630');
+    assert.equal(meta(html, 'og:video'), `https://hari.works${video}`);
     assert.equal(meta(html, 'og:type'), path.startsWith('/blog/') ? 'article' : 'website');
   }
   for (const path of [og, twitter, '/assets/app.js', '/api/blog-view-counts', '/missing']) {
@@ -92,6 +96,8 @@ try {
     const html = context.helmet.meta.toString();
     assert.equal(meta(html, 'og:image'), image || `https://hari.works${og}`);
     assert.equal(meta(html, 'twitter:image'), image || `https://hari.works${twitter}`);
+    if (image) assert.ok(!html.includes('og:video'), 'Custom images must not inherit the default video');
+    else assert.equal(meta(html, 'og:video'), `https://hari.works${video}`);
     if (image) {
       assert.ok(!html.includes('property="og:image:width"'), 'Unknown image dimensions must not be invented');
       assert.ok(!html.includes('property="og:image:type"'), 'Unknown image MIME must not be invented');

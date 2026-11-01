@@ -1,7 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 
-const DEFAULT_IMAGE = '/social/hero-silver-og-v1.jpg';
-const TWITTER_IMAGE = '/social/hero-silver-x-v2.jpg';
+const DEFAULT_IMAGE = '/social/hero-halftone-og-v1.jpg';
+const TWITTER_IMAGE = '/social/hero-halftone-x-v1.jpg';
+const DEFAULT_VIDEO = '/social/hero-halftone-og-v1.mp4';
 
 const SEOHead = ({
   title = 'Harikrishnan V K | Portfolio',
@@ -17,6 +18,7 @@ const SEOHead = ({
   const fullUrl = new URL(url || '/', siteUrl).href;
   const imageUrl = new URL(image, siteUrl).href;
   const isDefaultImage = image === DEFAULT_IMAGE;
+  const videoUrl = new URL(DEFAULT_VIDEO, siteUrl).href;
   const twitterImageUrl = isDefaultImage ? new URL(TWITTER_IMAGE, siteUrl).href : imageUrl;
 
   return (
@@ -33,6 +35,11 @@ const SEOHead = ({
       {isDefaultImage && <meta property="og:image:width" content="1200" />}
       {isDefaultImage && <meta property="og:image:height" content="630" />}
       <meta property="og:image:alt" content={`Preview image for ${title}`} />
+      {isDefaultImage && <meta property="og:video" content={videoUrl} />}
+      {isDefaultImage && videoUrl.startsWith('https:') && <meta property="og:video:secure_url" content={videoUrl} />}
+      {isDefaultImage && <meta property="og:video:type" content="video/mp4" />}
+      {isDefaultImage && <meta property="og:video:width" content="1200" />}
+      {isDefaultImage && <meta property="og:video:height" content="630" />}
       <meta property="og:url" content={fullUrl} />
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content="Harikrishnan V K | Portfolio" />

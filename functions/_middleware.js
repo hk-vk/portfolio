@@ -41,8 +41,9 @@ export async function onRequest({ request, next, env }) {
 
   const [title, description] = page.map(escapeHtml);
   const canonical = escapeHtml(new URL(path, url.origin).href);
-  const image = escapeHtml(new URL('/social/hero-silver-og-v1.jpg', url.origin).href);
-  const twitterImage = escapeHtml(new URL('/social/hero-silver-x-v2.jpg', url.origin).href);
+  const image = escapeHtml(new URL('/social/hero-halftone-og-v1.jpg', url.origin).href);
+  const twitterImage = escapeHtml(new URL('/social/hero-halftone-x-v1.jpg', url.origin).href);
+  const video = escapeHtml(new URL('/social/hero-halftone-og-v1.mp4', url.origin).href);
   const secureImage = url.protocol === 'https:' ? `<meta property="og:image:secure_url" content="${image}" />` : '';
   const html = `<!doctype html>
 <html lang="en"><head>
@@ -57,7 +58,12 @@ ${secureImage}
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Homepage preview of hari.works" />
+<meta property="og:image:alt" content="Harikrishnan, full-stack developer. hari.works" />
+<meta property="og:video" content="${video}" />
+<meta property="og:video:secure_url" content="${video}" />
+<meta property="og:video:type" content="video/mp4" />
+<meta property="og:video:width" content="1200" />
+<meta property="og:video:height" content="630" />
 <meta property="og:url" content="${canonical}" />
 <meta property="og:type" content="${type}" />
 <meta property="og:site_name" content="Harikrishnan V K | Portfolio" />
@@ -68,7 +74,7 @@ ${secureImage}
 <meta name="twitter:title" content="${title}" />
 <meta name="twitter:description" content="${description}" />
 <meta name="twitter:image" content="${twitterImage}" />
-<meta name="twitter:image:alt" content="Homepage preview of hari.works" />
+<meta name="twitter:image:alt" content="Harikrishnan, full-stack developer. hari.works" />
 </head><body><h1>${title}</h1><p>${description}</p><a href="${canonical}">Visit hari.works</a></body></html>`;
 
   return new Response(request.method === 'HEAD' ? null : html, {
