@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from '../lib/motion';
-import { Icon } from '@iconify/react';
+import { Icon } from './Icon';
 import { trackEvent } from '../utils/analytics';
 import { useMotionSafe } from '../utils/useMotionSafe';
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Icon } from '@iconify/react';
+import { Icon } from './Icon';
 import { motion } from '../lib/motion';
 import { themeToggle } from '../utils/themeToggle';
 import { motionInteraction } from '../utils/motionContract';
@@ -10,7 +10,9 @@ import { trackEvent } from '../utils/analytics';
  * Theme toggle button component that allows switching between light and dark mode
  */
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(false);
+  // Dark is the default theme and what the pre-rendered page shows, so start there; starting at light
+  // drew the moon on load and then swapped it for the sun.
+  const [isDark, setIsDark] = useState(true);
   const motionSafe = useMotionSafe();
   const { toggleTheme } = themeToggle();
   

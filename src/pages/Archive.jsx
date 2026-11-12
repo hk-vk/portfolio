@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from '@iconify/react';
+import { Icon } from '../components/Icon';
 import { Link, useParams } from 'react-router-dom';
 import { ThemeProvider } from 'next-themes';
 import { LifelineDesktop } from '../components/lifeline/lifeline-desktop';

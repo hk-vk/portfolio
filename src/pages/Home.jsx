@@ -7,11 +7,11 @@ import {
 import { useMotionSafe } from '../utils/useMotionSafe';
 import { cardMotion, motionTransition, sequenceDelay } from '../utils/motionContract';
 import { Link } from 'react-router-dom';
-import { lazy, Suspense, memo, useCallback, useMemo, useState, useEffect, useRef } from 'react';
+import { memo, useCallback, useMemo, useState, useEffect, useRef } from 'react';
 import { useIntersectionObserver } from '../utils/usePerformanceHooks';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
 import SEOHead from '../components/SEOHead';
-import { Icon } from '@iconify/react';
+import { Icon } from '../components/Icon';
 import { HoverPreviewProvider, HoverPreviewLink } from '../components/HoverPreview';
 import Waves from '../components/Waves/Waves';
 import ArchiveSticker from '../components/ArchiveSticker';
@@ -23,7 +23,6 @@ import { trackEvent } from '../utils/analytics';
 const MotionLink = motion.create(Link);
 
 // Lazy load heavy components for better performance
-const AnimatedSection = lazy(() => import('../components/AnimatedSection'));
 
 // Optimized project card with intersection observer and image loading
 const ProjectCard = memo(({ project, motionSafe, isVisible }) => {

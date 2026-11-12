@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from '../lib/motion';
-import { Icon } from '@iconify/react';
+import { Icon } from '../components/Icon';
 import { useMotionSafe } from '../utils/useMotionSafe';
 import SparkleIllustration from '../components/SparkleIllustration';
 import { useSocialPopover } from '../context/SocialPopoverContext';

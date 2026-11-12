@@ -7,7 +7,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import SEOHead from '../components/SEOHead';
 import { duration } from '../utils/motionSettings';
-import { Icon } from "@iconify/react";
+import { Icon } from '../components/Icon';
 import { client, urlFor } from '../lib/sanity';
 import { trackEvent } from '../utils/analytics';
 const toPlainContent = (value) => {

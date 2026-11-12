@@ -7,8 +7,8 @@ export const motionTransition = {
   microExit: { duration: ms(duration.quick), ease: 'easeIn' },
   componentEnter: { duration: ms(duration.standard), ease: 'easeOut' },
   componentExit: { duration: ms(duration.quick), ease: 'easeIn' },
-  pageEnter: { duration: ms(duration.moderate), ease: 'easeOut' },
-  pageExit: { duration: ms(duration.quick), ease: 'easeIn' },
+  pageEnter: { duration: ms(duration.standard), ease: 'easeOut' },
+  pageExit: { duration: 0.12, ease: 'easeIn' },
 };
 
 export const motionInteraction = {

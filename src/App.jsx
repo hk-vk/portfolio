@@ -12,16 +12,21 @@ import MotionProvider from './components/MotionProvider';
 import { SmoothScrollProvider } from './context/SmoothScrollContext';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import Home from './pages/Home';
-import ScrollToTop from './utils/ScrollToTop';
+import { useSmoothScroll } from './context/SmoothScrollContext';
 import { trackEvent } from './utils/analytics';
+import { preloadNavRoutesWhenIdle, routeImporters } from './utils/routePreload';
 
 // Lazy load all pages for code splitting and faster initial load
-const About = lazyWithRetry(() => import('./pages/About'));
-const Projects = lazyWithRetry(() => import('./pages/Projects'));
-const Contact = lazyWithRetry(() => import('./pages/Contact'));
-const Blog = lazyWithRetry(() => import('./pages/Blog'));
-const BlogPostPage = lazyWithRetry(() => import('./pages/BlogPostPage'));
-const Archive = lazyWithRetry(() => import('./pages/Archive')); 
+const About = lazyWithRetry(routeImporters.about);
+const Projects = lazyWithRetry(routeImporters.projects);
+const Contact = lazyWithRetry(routeImporters.contact);
+const Blog = lazyWithRetry(routeImporters.blog);
+const BlogPostPage = lazyWithRetry(routeImporters.blogPost);
+const Archive = lazyWithRetry(routeImporters.archive);
+
+// Navigations run inside startTransition, so while the next page's code loads the current page stays
+// on screen instead of the whole main area blanking to the Suspense fallback.
+const routerFuture = { v7_startTransition: true, v7_relativeSplatPath: true };
 
 class RouteErrorBoundary extends React.Component {
   constructor(props) {
@@ -89,9 +94,16 @@ const NotFound = () => (
 // AnimatedRoutes component to handle page transitions
 const AnimatedRoutes = () => {
   const location = useLocation();
+  const { lenis } = useSmoothScroll();
+
+  // Jump to the top once the old page has faded out, not while it is still visible.
+  const scrollToTop = () => {
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  };
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false} onExitComplete={scrollToTop}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
@@ -150,13 +162,13 @@ function App({ Router = BrowserRouter, routerProps, helmetContext }) {
     };
 
     initTheme();
-
+    preloadNavRoutesWhenIdle();
   }, []);
 
   return (
     <HelmetProvider context={helmetContext}>
       <MotionProvider>
-        <Router {...routerProps}>
+        <Router future={routerFuture} {...routerProps}>
           <SmoothScrollProvider>
             <div className="min-h-screen bg-background">
               <Navbar />
@@ -164,7 +176,6 @@ function App({ Router = BrowserRouter, routerProps, helmetContext }) {
                 <RouteErrorBoundaryWithLocation>
                   <Suspense fallback={null}>
                     <RouteAnalytics />
-                    <ScrollToTop />
                     <AnimatedRoutes />
                   </Suspense>
                 </RouteErrorBoundaryWithLocation>

@@ -1,11 +1,12 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "../lib/motion";
-import { Icon } from "@iconify/react";
+import { Icon } from './Icon';
 import ThemeToggle from "./ThemeToggle";
 import SocialPopover from "./SocialPopover";
 import { useSocialPopover } from "../context/SocialPopoverContext";
 import { useMotionSafe } from "../utils/useMotionSafe";
 import { trackEvent } from "../utils/analytics";
+import { preloadRoute } from "../utils/routePreload";
 
 const mainLinks = [
   { name: "Home", path: "/", icon: "hugeicons:home-01" },
@@ -14,8 +15,11 @@ const mainLinks = [
   { name: "Connect", path: "/contact", icon: "hugeicons:at" },
 ];
 
-const MetalNavItem = ({ active, children }) =>
-  active ? <div className="metal-nav-active">{children}</div> : children;
+// Always the same wrapper element, so switching tabs updates the links in place. Swapping a bare link
+// for a wrapped one remounted it, which cut the label's exit and snapped the new label in.
+const MetalNavItem = ({ active, children }) => (
+  <div className={active ? "metal-nav-active" : "metal-nav-inactive"}>{children}</div>
+);
 
 const Navbar = () => {
   const motionSafe = useMotionSafe();
@@ -27,7 +31,7 @@ const Navbar = () => {
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
 
   const itemClass = (active) =>
-    `nav-control group relative flex h-10 items-center justify-center overflow-hidden rounded-2xl text-foreground transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-12 ${
+    `nav-control group relative flex h-10 items-center justify-center overflow-hidden rounded-2xl text-foreground transition-[width,background-color,box-shadow] duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-12 ${
       active ? "w-[6.5rem] gap-1.5 bg-card px-2.5 shadow-lg sm:w-32 sm:gap-2.5 sm:px-5" : "w-10 border border-border/50 bg-muted/40 hover:bg-muted/60 sm:w-12"
     }`;
 
@@ -107,6 +111,9 @@ const Navbar = () => {
                 end={link.path === "/"}
                 aria-label={link.name}
                 className={itemClass(active)}
+                onPointerEnter={() => preloadRoute(link.path)}
+                onFocus={() => preloadRoute(link.path)}
+                onTouchStart={() => preloadRoute(link.path)}
                 onClick={() => {
                   closeSocialPopover();
                   trackEvent("navbar_link_clicked", {
