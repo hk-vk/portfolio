@@ -505,7 +505,7 @@ const Home = memo(() => {
 
             <motion.div
               ref={heroCardRef}
-              className="surface-shadow relative mb-4 overflow-hidden rounded-xl sm:mb-16 sm:rounded-2xl"
+              className="surface-shadow relative mb-4 overflow-hidden rounded-xl sm:mb-16 sm:rounded-2xl xl:mx-auto xl:max-w-5xl"
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: duration.moderate / 1000, ease: motionTransition.componentEnter.ease }}
@@ -571,16 +571,11 @@ const Home = memo(() => {
                     I’m a software developer based in India.
                   </p>
 
-                  <p style={riseDelay(0)} className="enter-rise mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">
-                    I build simple, useful products from idea to deployment, from interactive frontends to the
-                    backends behind them.
-                  </p>
-
-                  <p style={riseDelay(1)} className="enter-rise mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg sm:leading-loose">
-                    After hours, I build small{' '}
+                  <p style={riseDelay(0)} className="enter-rise mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I build{' '}
                     <Link to="/projects" className="hero-link">
                       projects
-                    </Link> to solve everyday problems. You can send me an
+                    </Link> I wish existed, including little tools for everyday problems. You can send me an
                     {' '}<span
                       ref={emailPopoverRef}
                       className="relative inline-block whitespace-nowrap"
@@ -645,8 +640,8 @@ const Home = memo(() => {
                             {copyStatus === 'error' && 'Could not copy email.'}
                           </span>
                         </motion.span>
-                      )},
-                    </span> or find the code on
+                      )}
+                    </span> or find my open source projects on
                     {' '}<a href="https://github.com/hk-vk" target="_blank" rel="noopener noreferrer">
                       <HoverPreviewLink previewKey="github" className="hero-link">
                         GitHub
@@ -698,7 +693,7 @@ const Home = memo(() => {
 
         {/* Experience Section */}
         <div ref={experienceRef} className="pb-12 pt-6 sm:py-12 md:py-16">
-          <div ref={experienceContentRef} className="content-container" style={revealStyle}>
+          <div ref={experienceContentRef} className="content-container xl:max-w-[1088px]" style={revealStyle}>
             <motion.div
               className="mb-8 flex items-center"
               initial={{ opacity: 0, y: 6 }}
@@ -726,7 +721,7 @@ const Home = memo(() => {
         </div>
         {/* Projects Preview Section */}
         <div ref={projectsRef} className="mb-12">
-          <div ref={projectsContentRef} className="content-container mt-4" style={revealStyle}>
+          <div ref={projectsContentRef} className="content-container mt-4 xl:max-w-[1088px]" style={revealStyle}>
             <motion.div
               className="mb-10 md:mb-12 flex items-center"
               initial={{ opacity: 0, y: 6 }}
