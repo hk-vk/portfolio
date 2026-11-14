@@ -567,18 +567,13 @@ const Home = memo(() => {
                     </motion.div>
                   )}
 
-                  <p
-                    style={riseDelay(0)}
-                    className="enter-rise max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
-                  >
-                    I’m a full-stack developer at{' '}
-                    <span className="whitespace-nowrap">
-                      <a href="https://www.comini.in" target="_blank" rel="noopener noreferrer">
-                        <HoverPreviewLink previewKey="comini" className="hero-link !font-normal !text-foreground">
-                          Comini Learning
-                        </HoverPreviewLink>
-                      </a>,
-                    </span>{' '}where I build tools for playful, practical learning.
+                  <p style={riseDelay(0)} className="enter-rise max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I’m a software developer based in India.
+                  </p>
+
+                  <p style={riseDelay(0)} className="enter-rise mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">
+                    I build simple, useful products from idea to deployment, from interactive frontends to the
+                    backends behind them.
                   </p>
 
                   <p style={riseDelay(1)} className="enter-rise mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg sm:leading-loose">
@@ -859,7 +854,6 @@ const companyPreviews = {
 };
 
 const heroPreviews = {
-  comini: companyPreviews.comini,
   github: {
     image: '/images/previews/github-light.png',
     darkImage: '/images/previews/github-dark.webp',
@@ -875,7 +869,7 @@ const heroPreviews = {
 const experienceItems = [
   {
     date: 'Aug 2025 - Present',
-    title: 'Full Stack Software Engineer',
+    title: 'Software Engineer',
     company: 'Comini Learning',
     companyKey: 'comini',
     details: [
