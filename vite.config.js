@@ -30,6 +30,8 @@ export default defineConfig(({ isSsrBuild }) => ({
   server: {
     host: '0.0.0.0',
     allowedHosts: ['.trycloudflare.com'],
+    // The praise file's notes come from portfolio-backend (`pnpm dev:local` there).
+    proxy: { '/api/praise': 'http://127.0.0.1:8787' },
     watch: {
       ignored: ['**/.archive-worktrees/**', '**/public/archive-builds/**'],
     },

@@ -23,9 +23,18 @@ const serveShell = (request, url, env) => {
   return env.ASSETS.fetch(new URL('/shell', url.origin), { method: request.method });
 };
 
+// The praise file is unlisted. Search engines must be able to read this header, so it isn't in robots.txt.
+const serveUnlisted = async (request, url, env) => {
+  const shell = await env.ASSETS.fetch(new URL('/shell', url.origin), { method: request.method });
+  const response = new Response(shell.body, shell);
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return response;
+};
+
 export async function onRequest({ request, next, env }) {
   if (!['GET', 'HEAD'].includes(request.method)) return next();
   const url = new URL(request.url);
+  if (/^\/praise-file(\/|$)/.test(url.pathname)) return serveUnlisted(request, url, env);
   if (!crawler.test(request.headers.get('user-agent') || '')) return (await serveShell(request, url, env)) ?? next();
 
   const path = url.pathname.replace(/\/$/, '') || '/';

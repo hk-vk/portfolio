@@ -23,6 +23,8 @@ const Contact = lazyWithRetry(routeImporters.contact);
 const Blog = lazyWithRetry(routeImporters.blog);
 const BlogPostPage = lazyWithRetry(routeImporters.blogPost);
 const Archive = lazyWithRetry(routeImporters.archive);
+const PraiseFile = lazyWithRetry(routeImporters.praiseFile);
+const PraiseDesk = lazyWithRetry(routeImporters.praiseDesk);
 
 // Navigations run inside startTransition, so while the next page's code loads the current page stays
 // on screen instead of the whole main area blanking to the Suspense fallback.
@@ -113,6 +115,9 @@ const AnimatedRoutes = () => {
         <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
         <Route path="/archive" element={<PageTransition><Archive /></PageTransition>} />
         <Route path="/archive/:year/:slug" element={<PageTransition><Archive /></PageTransition>} />
+        {/* Unlisted: nothing links here, and functions/_middleware.js marks it noindex. */}
+        <Route path="/praise-file" element={<PageTransition><PraiseFile /></PageTransition>} />
+        <Route path="/praise-file/desk" element={<PageTransition><PraiseDesk /></PageTransition>} />
         <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
       </Routes>
     </AnimatePresence>
@@ -127,6 +132,7 @@ const getPageNameFromPath = (pathname) => {
   if (pathname.startsWith('/blog/')) return 'blog_post';
   if (pathname === '/contact') return 'contact';
   if (pathname.startsWith('/archive')) return 'archive';
+  if (pathname.startsWith('/praise-file')) return 'praise_file';
   return 'other';
 };
 

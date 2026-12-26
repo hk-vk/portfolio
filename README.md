@@ -30,5 +30,6 @@ Some parts of this site started with other people's work:
 
 - The archive timeline adapts [Evil Rabbit's Lifeline](https://lifeline.evilrabbit.com/).
 - The Waves and MagnetLines components come from [React Bits](https://reactbits.dev/), with changes for this site.
+- The click on the praise file comes from [button-sounds](https://github.com/joshwcomeau/button-sounds) by Josh Comeau.
 - Icons come from [Hugeicons](https://hugeicons.com/) and [Tabler Icons](https://tabler.io/icons), through [Iconify](https://iconify.design/).
 - The fonts are [Syne](https://fonts.google.com/specimen/Syne) and [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans).

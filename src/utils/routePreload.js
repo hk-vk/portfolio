@@ -7,6 +7,8 @@ export const routeImporters = {
   blog: () => import('../pages/Blog'),
   blogPost: () => import('../pages/BlogPostPage'),
   archive: () => import('../pages/Archive'),
+  praiseFile: () => import('../pages/PraiseFile'),
+  praiseDesk: () => import('../pages/PraiseDesk'),
 };
 
 const pathToRoute = {

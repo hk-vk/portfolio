@@ -12,6 +12,7 @@ const SEOHead = ({
   type = 'website',
   author = 'Harikrishnan V K',
   twitterHandle = '@harikrishnanvk',
+  robots = 'index, follow',
 }) => {
   const siteUrl = import.meta.env.VITE_SITE_URL ||
     (typeof window !== 'undefined' ? window.location.origin : 'https://hari.works');
@@ -51,7 +52,7 @@ const SEOHead = ({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={twitterImageUrl} />
       <meta name="twitter:image:alt" content={`Preview image for ${title}`} />
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={robots} />
       <meta name="theme-color" content="#191b1e" />
     </Helmet>
   );
