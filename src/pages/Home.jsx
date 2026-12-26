@@ -815,7 +815,7 @@ const featuredProjects = [
     tags: ['AI', 'GitHub', 'Podcast', 'Code Analysis', 'TTS'],
     image: 'https://pub-cb8a9661c7ce4889b03ae3b69d7df50f.r2.dev/199shots_so%20(1).png',
     liveUrl: 'https://gittalks.vercel.app',
-    githubUrl: 'https://github.com/hkvk/gittalks',
+    githubUrl: 'https://github.com/hk-vk/gittalks',
   },
   {
     id: '04',

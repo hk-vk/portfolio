@@ -51,8 +51,8 @@ const Contact = () => {
     {
       name: 'GitHub',
       icon: '🐱',
-      value: 'github.com/harikrishnan',
-      href: 'https://github.com/harikrishnan'
+      value: 'github.com/hk-vk',
+      href: 'https://github.com/hk-vk'
     },
     {
       name: 'LinkedIn',
