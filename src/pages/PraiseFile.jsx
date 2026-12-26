@@ -72,7 +72,7 @@ const PraiseFile = () => {
 
   return (
     <div className="praise">
-      <SEOHead title="Praise file | Harikrishnan V K" description="Nice things people have said about the things I make." url="/praise-file" robots="noindex, nofollow" />
+      <SEOHead title="Praise file | Harikrishnan V K" description="Nice things people have said about the things I make." image="/social/praise-file-og-v1.jpg" url="/praise-file" robots="noindex, nofollow" />
       <Folder ref={folder} notes={notes} sound={sound} onRead={read} onSurprise={() => folder.current.pull(draw())} />
 
       <div className="bar">

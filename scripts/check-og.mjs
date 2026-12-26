@@ -77,6 +77,15 @@ for (const ua of ['Twitterbot', 'facebookexternalhit', 'LinkedInBot', 'Slackbot'
     assert.equal((await invoke(path, ua)).status, 202, 'Crawler request intercepted an asset/API/unknown route');
   }
 }
+const praiseImage = '/social/praise-file-og-v1.jpg';
+assert.deepEqual(dimensions(praiseImage), [1200, 630]);
+assert.ok(readFileSync(`public${praiseImage}`).length < 200_000, 'Praise file image is too large');
+const praise = await invoke('/praise-file', 'Twitterbot');
+assert.match(praise.headers.get('x-robots-tag'), /noindex/);
+const praiseHtml = await praise.text();
+assert.equal(meta(praiseHtml, 'og:image'), `https://hari.works${praiseImage}`);
+assert.equal(meta(praiseHtml, 'twitter:image'), `https://hari.works${praiseImage}`);
+assert.ok(!praiseHtml.includes('og:video'), 'The praise file must not show the homepage video');
 assert.equal((await invoke('/', 'Mozilla/5.0')).status, 202);
 assert.equal((await invoke('/', 'Twitterbot', 'POST')).status, 202);
 assert.equal(await (await invoke('/', 'Twitterbot', 'HEAD')).text(), '');
