@@ -157,7 +157,7 @@ const Editor = ({ start, mode, notes, onSaved }) => {
             <label><input type="radio" name="status" checked={!isPrivate} onChange={() => change({ status: 'public' })} />Everyone</label>
             <label><input type="radio" name="status" checked={isPrivate} onChange={() => change({ status: 'private' })} />Only me</label>
           </div>
-          {personal && <small>{isPrivate ? 'Emails and messages start private. Ask them before you share it.' : 'Make sure they are happy for this to be public.'}</small>}
+          {personal && <small>{isPrivate ? 'Emails, messages and app feedback start private. Ask them before you share it.' : 'Make sure they are happy for this to be public.'}</small>}
         </fieldset>
         {error && <p className="problem wide" role="alert">{error}</p>}
         <div className="actions wide">

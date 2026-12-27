@@ -10,6 +10,7 @@ export const SOURCES = {
   hn: { name: 'Hacker News', by: 'on Hacker News', paper: 'index', width: 370, host: 'news.ycombinator.com', icon: 'simple-icons:ycombinator', color: '#ff6600' },
   email: { name: 'Email', by: 'by email', paper: 'letter', width: 384, icon: 'tabler:mail', color: '#3b59ee', personal: true },
   review: { name: 'App review', by: 'in an app review', paper: 'index', width: 290, icon: 'tabler:message-star', color: '#7c5cff' },
+  feedback: { name: 'In-app feedback', by: 'in the app', paper: 'index', width: 310, icon: 'tabler:message-heart', color: '#ff5d8f', personal: true },
   message: { name: 'Personal message', by: 'in a message', paper: 'note', width: 250, icon: 'tabler:message-circle', color: '#18a957', personal: true },
 };
 
