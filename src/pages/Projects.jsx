@@ -13,6 +13,47 @@ const R2_BASE_URL = 'https://pub-cb8a9661c7ce4889b03ae3b69d7df50f.r2.dev';
 const projects = [
   {
     id: '01',
+    title: 'ByTheTime',
+    description: 'Write a letter to your future self or someone you love, and choose the day it opens, up to 10 years away.',
+    fullDescription: 'ByTheTime is a website for letters that are meant to be read later. You write on ruled paper, add a photo, and seal the letter until a date you pick. Nobody can open it early, including you. On the day, it arrives by email looking the way you wrote it. A letter to someone else opens only for them, and they can write back. It is free, with no ads.',
+    category: 'Web App',
+    tags: ['React', 'Cloudflare', 'AWS', 'TypeScript', 'Encryption'],
+    image: '/projects/images/bythetime.webp',
+    gallery: [
+      { image: '/projects/images/bythetime-someone.webp', caption: 'Writing to someone else' },
+      { image: '/projects/images/bythetime-arrives.webp', caption: 'The delivery email on a phone' },
+      { image: '/projects/images/bythetime-opening.webp', caption: 'Opening a letter a year later' },
+      { image: '/projects/images/bythetime-archive.webp', caption: 'The public archive of shared letters' },
+    ],
+    liveUrl: 'https://bythetime.app',
+    techStack: ['React', 'TanStack Router', 'Hono', 'tRPC', 'PostgreSQL', 'Drizzle', 'Cloudflare Workers', 'Cloudflare R2', 'AWS EventBridge Scheduler', 'SQS', 'Lambda', 'KMS'],
+    features: ['Letters Sealed Until Their Date', 'Delivery Up to 10 Years Away', 'Letters to Someone Else, with Replies', 'Photos on Ruled Paper', 'Christmas and New Year Papers', 'Optional Public Archive'],
+    challenges: 'A letter can wait ten years. It has to arrive on its day even if a server fails in between, and stay private the whole time it waits.',
+    solutions: 'Each letter gets its own AWS schedule, which passes through a queue to the delivery job, and a recovery sweep picks up any letter that loses its trigger. Words and photos are encrypted with the writer\'s own key before they are stored.'
+  },
+  {
+    id: '02',
+    title: 'Unabridged',
+    description: 'A fast, native player for your Audible and Audiobookshelf books on Mac, Windows, Linux and Android. Free and open source.',
+    fullDescription: 'Unabridged puts your Audible books, your Audiobookshelf server and your own audiobook files in one native app. You can stream or download any book, follow the narration line by line with read along, and keep listening in a small floating player. Your place stays in sync between your computer and your phone. There are no analytics, and transcription happens on your device.',
+    category: 'Desktop and Mobile App',
+    tags: ['Rust', 'GPUI', 'Kotlin', 'Audible', 'Open Source'],
+    image: '/projects/images/unabridged.webp',
+    gallery: [
+      { image: '/projects/images/unabridged-read-along.webp', caption: 'Read along, following the narrator' },
+      { image: '/projects/images/unabridged-library.webp', caption: 'The library on a Mac' },
+      { image: '/projects/images/unabridged-in-progress.webp', caption: 'Every book in progress, with time left' },
+      { image: '/projects/images/unabridged-sources.webp', caption: 'Audible, Audiobookshelf and local files together' },
+    ],
+    liveUrl: 'https://unabridged.cc',
+    githubUrl: 'https://github.com/hk-vk/unabridged',
+    techStack: ['Rust', 'GPUI', 'Kotlin', 'UniFFI', 'Whisper', 'Apple Speech', 'GitHub Actions', 'Homebrew Cask'],
+    features: ['Read Along in 70+ Languages', 'Offline Downloads and Streaming', 'Audiobookshelf Support', 'Your Own Audiobook Files', 'Floating Mini Player', 'Place Synced Across Devices', 'Reading Log for Hardcover, Literal and NeoDB'],
+    challenges: 'Audiobook files carry no text, so read along has to write its own and keep up with the narrator, on an ordinary computer or phone.',
+    solutions: 'Wrote the core in Rust so the desktop and Android apps share it, and transcribed each chapter on the device in small pieces, a little ahead of the narrator. The first release was Mac only, in November 2026. Windows, Linux and Android followed by the end of December.'
+  },
+  {
+    id: '03',
     title: 'BadgeBar',
     description: 'A macOS menu bar app that shows Dock badge counts, one icon per app, so you can hide the Dock and keep the badges.',
     fullDescription: 'BadgeBar is a native macOS menu bar app for people who hide the Dock. It mirrors each app\'s Dock badge as its own menu bar icon, shows recent messages in a menu, keeps its own notification history, and lets you open, mark as read or quit apps from the menu bar. It runs locally with no analytics and installs through Homebrew.',
@@ -27,7 +68,7 @@ const projects = [
     solutions: 'Read each app\'s badge from the Dock through the Accessibility API on a light 1.5-second poll, plus right away when an app launches, and read message text from Notification Center\'s local history.'
   },
   {
-    id: '02',
+    id: '04',
     title: 'TXTSKILLS',
     description: 'Convert llms.txt documentation into installable agent skills for Claude Code, Cursor, Windsurf, Copilot, and more.',
     fullDescription: 'txtskills is a developer tool that transforms llms.txt documentation into installable skills for AI agents. It streamlines the workflow from docs ingestion to generated skill output, with a web interface, CLI packaging, and publishing-ready outputs for agent ecosystems.',
@@ -42,7 +83,7 @@ const projects = [
     solutions: 'Implemented structured parsing, validation-first generation steps, and a clean web workflow that maps directly to installable skill artifacts.'
   },
   {
-    id: '03',
+    id: '05',
     title: 'Git Talks',
     description: 'Transform any GitHub repository into an immersive audio experience with AI-generated podcast episodes about architecture, design decisions, and code.',
     fullDescription: 'Git Talks turns repositories into listenable technical breakdowns. It analyzes GitHub projects, generates a script around architecture and implementation decisions, and produces a two-host podcast-style audio experience for developers who want to understand codebases faster.',
@@ -57,7 +98,7 @@ const projects = [
     solutions: 'Structured the pipeline around repository analysis, focused script generation, and natural-sounding TTS output so the result stays informative and easy to consume.',
   },
   {
-    id: '04',
+    id: '06',
     title: 'CodexPilot',
     description: 'A fork of Codex CLI for using Codex models through your GitHub Copilot subscription.',
     fullDescription: 'CodexPilot is an independent fork of OpenAI Codex that keeps its own local app state while supporting both OpenAI and GitHub Copilot providers. It adds practical developer workflows like provider switching and resuming upstream Codex sessions from /resume.',
@@ -71,7 +112,7 @@ const projects = [
     solutions: 'Maintained separate runtime/auth/config paths and added explicit resume pathways that surface upstream sessions without inheriting upstream runtime config.'
   },
   {
-    id: '05',
+    id: '07',
     title: 'YEAH - Fake News Detector',
     description: 'This web app integrates text analysis, image recognition, URL examination, and reverse image search to effectively detect fake news.',
     fullDescription: 'A comprehensive fake news detection system that combines multiple AI technologies including natural language processing, computer vision, and web scraping to analyze and verify news content across different media formats.',
@@ -86,7 +127,7 @@ const projects = [
     solutions: 'Implemented efficient caching, parallel processing, and progressive enhancement for optimal user experience.'
   },
   {
-    id: '06',
+    id: '08',
     title: 'CommitStoryGen',
     description: 'A web App that generates a storyline based on the commit history of a github repo',
     fullDescription: 'An innovative tool that transforms boring commit histories into engaging narratives, helping developers showcase their project journey in a more compelling way.',
@@ -102,7 +143,7 @@ const projects = [
     solutions: 'Implemented smart filtering, natural language processing, and progressive loading for better performance.'
   },
   {
-    id: '07',
+    id: '09',
     title: 'PDFx - Offline PDF Toolkit',
     description: 'A fully offline PDF manipulation toolkit with all processing done in your browser',
     fullDescription: 'A privacy-focused PDF manipulation suite that runs entirely in the browser, ensuring your documents never leave your device while providing professional-grade PDF editing capabilities.',
@@ -118,7 +159,7 @@ const projects = [
     solutions: 'Leveraged WebAssembly for heavy computations and implemented chunked processing for large files.'
   },
   {
-    id: '08',
+    id: '10',
     title: 'Cricket Score Widget',
     description: 'An always-on-top Windows desktop application for live cricket scores built with Electron and React',
     fullDescription: 'A simple system tray widget for Windows that displays live cricket scores from Cricbuzz. Features include fetching live match lists, detailed scorecards, match status updates, pinning functionality, light/dark theme toggling, and auto-refresh capabilities.',
@@ -309,6 +350,20 @@ const ProjectDetails = ({ project, index, count, onClose, onMove, animateProject
                 </section>
               </div>
             </div>
+            {project.gallery && (
+              <section className="px-5 pb-8 sm:px-8">
+                <h3 className="mb-3 text-lg font-semibold">Screens</h3>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {project.gallery.map(({ image, caption }) => (
+                    <figure key={image}>
+                      <img src={image} alt="" width="1280" height="720" loading="lazy" decoding="async"
+                        className="h-auto w-full rounded-xl outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10" />
+                      <figcaption className="mt-2 text-sm text-muted-foreground">{caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
           </motion.div>
         </div>
         <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-border/50 bg-background px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-7">

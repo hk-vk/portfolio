@@ -792,6 +792,23 @@ const R2_BASE_URL = 'https://pub-cb8a9661c7ce4889b03ae3b69d7df50f.r2.dev';
 const featuredProjects = [
   {
     id: '01',
+    title: 'ByTheTime',
+    description: 'Write a letter to your future self or someone you love, and choose the day it opens.',
+    tags: ['React', 'Cloudflare', 'AWS', 'TypeScript', 'Encryption'],
+    image: '/projects/images/bythetime.webp',
+    liveUrl: 'https://bythetime.app',
+  },
+  {
+    id: '02',
+    title: 'Unabridged',
+    description: 'A fast, native player for your Audible and Audiobookshelf books on Mac, Windows, Linux and Android.',
+    tags: ['Rust', 'GPUI', 'Kotlin', 'Audible', 'Open Source'],
+    image: '/projects/images/unabridged.webp',
+    liveUrl: 'https://unabridged.cc',
+    githubUrl: 'https://github.com/hk-vk/unabridged',
+  },
+  {
+    id: '03',
     title: 'BadgeBar',
     description: 'A macOS menu bar app that shows Dock badge counts, one icon per app. Hide the Dock, keep the badges.',
     tags: ['Swift', 'AppKit', 'macOS', 'Menu Bar', 'Homebrew'],
@@ -800,7 +817,7 @@ const featuredProjects = [
     githubUrl: 'https://github.com/hk-vk/badgebar',
   },
   {
-    id: '02',
+    id: '04',
     title: 'TXTSKILLS',
     description: 'Convert any llms.txt documentation into installable skills for AI agents like Claude Code, Cursor, Windsurf, and Copilot.',
     tags: ['Next.js', 'TypeScript', 'Cloudflare', 'AI Agents', 'Developer Tooling'],
@@ -809,7 +826,7 @@ const featuredProjects = [
     githubUrl: 'https://github.com/hk-vk/txtskills',
   },
   {
-    id: '03',
+    id: '05',
     title: 'Git Talks',
     description: 'Turn any GitHub repository into an AI-generated podcast episode that explains architecture, design decisions, and code.',
     tags: ['AI', 'GitHub', 'Podcast', 'Code Analysis', 'TTS'],
@@ -818,7 +835,7 @@ const featuredProjects = [
     githubUrl: 'https://github.com/hk-vk/gittalks',
   },
   {
-    id: '04',
+    id: '06',
     title: 'CodexPilot',
     description: 'A fork of Codex CLI for using Codex models through your GitHub Copilot subscription.',
     tags: ['Rust', 'CLI', 'GitHub Copilot', 'OpenAI', 'Developer Tooling'],

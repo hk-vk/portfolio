@@ -14,6 +14,10 @@ const browser = (...args) => {
   return response.data;
 };
 const evaluate = (code) => browser('eval', code).result;
+const openTxtskills = () => {
+  evaluate('document.querySelector("button[aria-label=\\"View TXTSKILLS project details\\"]").scrollIntoView({ block: "center", behavior: "instant" })');
+  browser('click', 'button[aria-label="View TXTSKILLS project details"]');
+};
 
 try {
   for (const width of [320, 390, 768, 1280]) {
@@ -22,7 +26,7 @@ try {
     browser('open', `${base}/projects`);
     browser('wait', 'button[aria-label="View TXTSKILLS project details"]');
     assert.equal(evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Page overflow');
-    browser('click', 'button[aria-label="View TXTSKILLS project details"]');
+    openTxtskills();
     browser('wait', '--fn', '!!document.querySelector("dialog:modal")');
     assert.equal(evaluate('document.activeElement.getAttribute("aria-label")'), 'Close project details');
     assert.equal(evaluate('document.body.style.overflow'), 'hidden');
@@ -42,8 +46,8 @@ try {
     assert.equal(evaluate('document.querySelector("#project-detail-title").textContent'), 'Git Talks');
     assert.equal(evaluate('document.querySelector("dialog .overflow-y-auto").scrollTop'), 0);
     browser('click', 'button[aria-label="Previous project: TXTSKILLS"]');
-    browser('click', 'button[aria-label="Previous project: Cricket Score Widget"]');
-    assert.equal(evaluate('document.querySelector("#project-detail-title").textContent'), 'Cricket Score Widget');
+    browser('click', 'button[aria-label="Previous project: BadgeBar"]');
+    assert.equal(evaluate('document.querySelector("#project-detail-title").textContent'), 'BadgeBar');
     browser('press', 'Escape');
     browser('wait', '--fn', '!document.querySelector("dialog")');
     assert.equal(evaluate('document.body.style.overflow'), '');
@@ -52,7 +56,7 @@ try {
   browser('set', 'media', 'light', 'reduced-motion');
   evaluate('localStorage.setItem("theme", "light")');
   browser('open', `${base}/projects`);
-  browser('click', 'button[aria-label="View TXTSKILLS project details"]');
+  openTxtskills();
   browser('wait', '--fn', '!!document.querySelector("dialog:modal")');
   browser('screenshot', '/tmp/projects-light-reduced-motion.png');
   assert.equal(evaluate('matchMedia("(prefers-reduced-motion: reduce)").matches'), true);
@@ -61,7 +65,7 @@ try {
   browser('wait', '--text', 'Preview unavailable');
   browser('click', 'button[aria-label="Close project details"]');
   browser('wait', '--fn', '!document.querySelector("dialog")');
-  browser('click', 'button[aria-label="View TXTSKILLS project details"]');
+  openTxtskills();
   browser('wait', '--fn', '!!document.querySelector("dialog:modal")');
   evaluate('document.querySelector("dialog").click()');
   browser('wait', '--fn', '!document.querySelector("dialog")');
