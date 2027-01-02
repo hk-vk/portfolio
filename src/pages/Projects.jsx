@@ -385,11 +385,9 @@ const ProjectDetails = ({ project, index, count, onClose, onMove, animateProject
   );
 };
 
-const Projects = () => {
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
-  const [animateProject, setAnimateProject] = useState(true);
-  const { toggleSocialPopover } = useSocialPopover();
-  const contactButtonRef = useRef(null);
+export const ProjectDialog = ({ initialId, animateOpen, onClose }) => {
+  const [selectedProjectId, setSelectedProjectId] = useState(initialId);
+  const [animateProject, setAnimateProject] = useState(animateOpen);
   const selectedProjectIndex = projects.findIndex((project) => project.id === selectedProjectId);
   const selectedProject = projects[selectedProjectIndex];
 
@@ -401,6 +399,17 @@ const Projects = () => {
     });
     setSelectedProjectId(projects[nextIndex].id);
   };
+
+  return (
+    <ProjectDetails project={selectedProject} index={selectedProjectIndex} count={projects.length} animateProject={animateProject}
+      onClose={onClose} onMove={moveModal} />
+  );
+};
+
+const Projects = () => {
+  const [opened, setOpened] = useState(null);
+  const { toggleSocialPopover } = useSocialPopover();
+  const contactButtonRef = useRef(null);
 
   return (
     <>
@@ -420,8 +429,7 @@ const Projects = () => {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <ProjectCard key={project.id} project={project} onOpen={(event) => {
-                setAnimateProject(event.detail > 0);
-                setSelectedProjectId(project.id);
+                setOpened({ id: project.id, animate: event.detail > 0 });
                 trackEvent('project_modal_opened', { project_id: project.id, project_title: project.title, category: project.category });
               }} />
             ))}
@@ -442,8 +450,7 @@ const Projects = () => {
           </section>
         </div>
       </div>
-      {selectedProject && <ProjectDetails project={selectedProject} index={selectedProjectIndex} count={projects.length} animateProject={animateProject}
-        onClose={() => setSelectedProjectId(null)} onMove={moveModal} />}
+      {opened && <ProjectDialog initialId={opened.id} animateOpen={opened.animate} onClose={() => setOpened(null)} />}
     </>
   );
 };

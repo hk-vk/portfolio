@@ -7,7 +7,7 @@ import {
 import { useMotionSafe } from '../utils/useMotionSafe';
 import { cardMotion, motionTransition, sequenceDelay } from '../utils/motionContract';
 import { Link } from 'react-router-dom';
-import { memo, useCallback, useMemo, useState, useEffect, useRef } from 'react';
+import { Suspense, memo, useCallback, useMemo, useState, useEffect, useRef } from 'react';
 import { useIntersectionObserver } from '../utils/usePerformanceHooks';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
 import SEOHead from '../components/SEOHead';
@@ -19,13 +19,16 @@ import SparkleIllustration from '../components/SparkleIllustration';
 import HeroHighlightLine from '../components/HeroHighlightLine';
 import MagnetLines from '../components/MagnetLines';
 import { trackEvent } from '../utils/analytics';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+import { routeImporters } from '../utils/routePreload';
 
 const MotionLink = motion.create(Link);
+const ProjectDialog = lazyWithRetry(() => routeImporters.projects().then((page) => ({ default: page.ProjectDialog })));
 
 // Lazy load heavy components for better performance
 
 // Optimized project card with intersection observer and image loading
-const ProjectCard = memo(({ project, motionSafe, isVisible }) => {
+const ProjectCard = memo(({ project, motionSafe, isVisible, onOpen }) => {
   const divRef = useRef(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState(0);
@@ -65,6 +68,13 @@ const ProjectCard = memo(({ project, motionSafe, isVisible }) => {
       
       {/* Main Content Card Wrapper */}
       <div className="metal-edge relative z-10 flex flex-col h-full bg-card/60 backdrop-blur-md border rounded-[11px] overflow-hidden hover:bg-card/80 transition-colors">
+        <button
+          type="button"
+          onClick={(event) => onOpen(project, event.detail > 0)}
+          aria-label={`View ${project.title} project details`}
+          aria-haspopup="dialog"
+          className="absolute inset-0 z-10 cursor-pointer rounded-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        />
         {/* Image Container */}
         <div className="relative aspect-video overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)]">
         <img
@@ -113,7 +123,7 @@ const ProjectCard = memo(({ project, motionSafe, isVisible }) => {
         </div>
 
         {/* Actions Footer */}
-        <div className="flex items-center gap-3 pt-4 mt-auto border-t border-border/30 relative z-20">
+        <div className="flex items-center gap-3 pt-4 mt-auto border-t border-border/30 relative z-20 pointer-events-none [&>a]:pointer-events-auto">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
@@ -470,6 +480,11 @@ const Home = memo(() => {
 
   const skills = skillsData;
   const memoizedProjects = featuredProjects;
+  const [openedProject, setOpenedProject] = useState(null);
+  const openProject = useCallback((project, animate) => {
+    setOpenedProject({ id: project.id, animate });
+    trackEvent('project_modal_opened', { project_id: project.id, project_title: project.title, source: 'home_featured' });
+  }, []);
   const repeatedSkills = useMemo(
     () =>
       Array.from({ length: 4 }).flatMap((_, cycle) =>
@@ -746,6 +761,7 @@ const Home = memo(() => {
                   project={project}
                   motionSafe={motionSafe}
                   isVisible={sectionsVisible.projects}
+                  onOpen={openProject}
                 />
               ))}
             </motion.div>
@@ -780,6 +796,11 @@ const Home = memo(() => {
         </div>
       </div>
 
+      {openedProject && (
+        <Suspense fallback={null}>
+          <ProjectDialog initialId={openedProject.id} animateOpen={openedProject.animate} onClose={() => setOpenedProject(null)} />
+        </Suspense>
+      )}
     </>
   );
 });
